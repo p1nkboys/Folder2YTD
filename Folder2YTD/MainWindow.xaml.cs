@@ -76,7 +76,7 @@ namespace Folder2YTD
 
                             DdsQuality.Dispatcher.Invoke(() =>
                             {
-                                ImageHelper.ConvertImageToDds(movedImageName, (CompressionQuality)DdsQuality.SelectedItem);
+                                ImageHelper.ConvertImageToDds(movedImageName, (CompressionQuality)DdsQuality.SelectedItem, (bool)GenerateMipMaps.IsChecked!);
                             });
                             File.Delete(movedImageName);
                         }
@@ -174,7 +174,7 @@ namespace Folder2YTD
                                 
                                 DdsQuality.Dispatcher.Invoke(() =>
                                 {
-                                    ImageHelper.ConvertImageToDds(movedImageName, (CompressionQuality)DdsQuality.SelectedItem);
+                                    ImageHelper.ConvertImageToDds(movedImageName, (CompressionQuality)DdsQuality.SelectedItem, (bool)GenerateMipMaps.IsChecked!);
                                 });
 
                                 File.Delete(movedImageName);
@@ -251,7 +251,7 @@ namespace Folder2YTD
                         {
                             DdsQuality.Dispatcher.Invoke(() =>
                             {
-                                ImageHelper.ConvertImageToDds(imgfile, (CompressionQuality)DdsQuality.SelectedItem);
+                                ImageHelper.ConvertImageToDds(imgfile, (CompressionQuality)DdsQuality.SelectedItem, (bool)GenerateMipMaps.IsChecked!);
                             });
                         });
                     }
@@ -338,11 +338,12 @@ namespace Folder2YTD
                     MessageBoxButton.YesNo, MessageBoxImage.Information);
                 if(result == MessageBoxResult.Yes)
                 {
+                    bool genMipMaps = GenerateMipMaps.IsChecked ?? true;
                     validImages.ForEach(x =>
                     {
-                        ImageHelper.ConvertImageToDds(x, CompressionQuality.Production);
+                        ImageHelper.ConvertImageToDds(x, CompressionQuality.Production, genMipMaps);
                     });
-                    
+
                     var result2 = MessageBox.Show("Images converted, want to delete the originals?", "Information",
                         MessageBoxButton.YesNo, MessageBoxImage.Information);
                     if (result2 == MessageBoxResult.Yes)

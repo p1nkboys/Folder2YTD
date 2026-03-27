@@ -50,7 +50,7 @@ public abstract class ImageHelper
         return image;
     }
 
-    public static bool ConvertImageToDds(string filePath, CompressionQuality quality)
+    public static bool ConvertImageToDds(string filePath, CompressionQuality quality, bool generateMipMaps = true)
     {
         Surface image;
         Compressor compressor = new Compressor();
@@ -78,10 +78,13 @@ public abstract class ImageHelper
         resizedImage.FlipVertically();
         int height = resizedImage.Height;
         int width = resizedImage.Width;
-        int mipMapLevels = CalculateMipMapLevels(width, height);
+
+        int mipMapLevels = generateMipMaps ? CalculateMipMapLevels(width, height) : 1;
 
         compressor.Input.SetData(resizedImage);
-        compressor.Input.SetMipmapGeneration(true, mipMapLevels);
+
+        compressor.Input.SetMipmapGeneration(generateMipMaps, mipMapLevels);
+
         compressor.Input.MipmapFilter = MipmapFilter.Box;
         compressor.Output.OutputFileFormat = OutputFileFormat.DDS;
         compressor.Compression.Quality = quality;
